@@ -25,24 +25,24 @@ A production-grade **distributed file storage system** demonstrating consistent 
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                 React Frontend (Vite)                    │
-│  ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌─────────┐ │
-│  │ Dashboard │ │   Files   │ │  Cluster  │ │   Ops   │ │
-│  │  KPIs &   │ │  Upload & │ │ Hash Ring │ │  Log &  │ │
-│  │ Consensus │ │  Browse   │ │  & Nodes  │ │ Filter  │ │
-│  └───────────┘ └───────────┘ └───────────┘ └─────────┘ │
+│                 React Frontend (Vite)                   │
+│  ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌─────────┐  │
+│  │ Dashboard │ │   Files   │ │  Cluster  │ │   Ops   │  │
+│  │  KPIs &   │ │  Upload & │ │ Hash Ring │ │  Log &  │  │
+│  │ Consensus │ │  Browse   │ │  & Nodes  │ │ Filter  │  │
+│  └───────────┘ └───────────┘ └───────────┘ └─────────┘  │
 └─────────────────────┬───────────────────────────────────┘
                       │ REST API
 ┌─────────────────────┴───────────────────────────────────┐
-│                  Express.js Backend                      │
+│                  Express.js Backend                     │
 │  ┌──────────────────────────────────────────────────┐   │
-│  │  Consistent Hash Ring (150 vnodes/node)           │   │
-│  │  Replication Manager (distribute, failover)       │   │
-│  │  Consensus Manager (leader election, quorum)      │   │
+│  │  Consistent Hash Ring (150 vnodes/node)          │   │
+│  │  Replication Manager (distribute, failover)      │   │
+│  │  Consensus Manager (leader election, quorum)     │   │
 │  └───────────────────────┬──────────────────────────┘   │
 │  ┌───────────────────────┴──────────────────────────┐   │
-│  │  SQLite (WAL mode) — 5 tables, indexed            │   │
-│  │  nodes, files, chunks, replicas, operations_log   │   │
+│  │  SQLite (WAL mode) — 5 tables, indexed           │   │
+│  │  nodes, files, chunks, replicas, operations_log  │   │
 │  └──────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────┘
 ```
